@@ -1,0 +1,61 @@
+{
+  "nodes": [
+    { "id": "HLR-01", "type": "HLR", "region": "Riyadh", "status": "active", "subscribers": 45000, "x": 0, "y": 2, "z": 0 },
+    { "id": "HLR-02", "type": "HLR", "region": "Jeddah", "status": "active", "subscribers": 38000, "x": -3, "y": 2, "z": 1 },
+    { "id": "MSC-01", "type": "MSC", "region": "Riyadh", "status": "active", "subscribers": 82000, "x": 2, "y": 0, "z": 2 },
+    { "id": "MSC-02", "type": "MSC", "region": "Jeddah", "status": "active", "subscribers": 61000, "x": -2, "y": 0, "z": -2 },
+    { "id": "SGW-01", "type": "SGW", "region": "Riyadh", "status": "active", "subscribers": 120000, "x": 0, "y": -2, "z": 1 },
+    { "id": "SGW-02", "type": "SGW", "region": "Dammam", "status": "active", "subscribers": 54000, "x": 3, "y": -1, "z": -1 },
+    { "id": "ESIM-01", "type": "ESIM", "region": "National", "status": "active", "subscribers": 29000, "x": -1, "y": 1, "z": -3 },
+    { "id": "CRM-01", "type": "CRM", "region": "National", "status": "active", "subscribers": 0, "x": 1, "y": 3, "z": -2 },
+    { "id": "BILLING-01", "type": "BILLING", "region": "National", "status": "active", "subscribers": 0, "x": -3, "y": -1, "z": 2 },
+    { "id": "BACKUP-HLR", "type": "HLR", "region": "Backup", "status": "standby", "subscribers": 0, "x": 0, "y": 0, "z": 0 }
+  ],
+  "edges": [
+    { "source": "HLR-01", "target": "MSC-01", "bandwidth": 95 },
+    { "source": "HLR-01", "target": "MSC-02", "bandwidth": 72 },
+    { "source": "HLR-02", "target": "MSC-01", "bandwidth": 68 },
+    { "source": "HLR-02", "target": "MSC-02", "bandwidth": 88 },
+    { "source": "MSC-01", "target": "SGW-01", "bandwidth": 91 },
+    { "source": "MSC-02", "target": "SGW-01", "bandwidth": 76 },
+    { "source": "MSC-01", "target": "SGW-02", "bandwidth": 83 },
+    { "source": "SGW-01", "target": "ESIM-01", "bandwidth": 65 },
+    { "source": "SGW-01", "target": "BILLING-01", "bandwidth": 79 },
+    { "source": "CRM-01", "target": "HLR-01", "bandwidth": 55 },
+    { "source": "CRM-01", "target": "HLR-02", "bandwidth": 48 },
+    { "source": "BACKUP-HLR", "target": "MSC-01", "bandwidth": 100 },
+    { "source": "BACKUP-HLR", "target": "MSC-02", "bandwidth": 100 }
+  ],
+  "incidents": [
+    {
+      "id": "INC-001",
+      "timestamp": "2024-04-01 08:11:03",
+      "node": "HLR-01",
+      "priority": "P1",
+      "type": "SERVICE_DOWN",
+      "impact": 45000,
+      "resolved": true,
+      "duration_minutes": 23
+    },
+    {
+      "id": "INC-002",
+      "timestamp": "2024-04-01 08:14:10",
+      "node": "BILLING-01",
+      "priority": "P1",
+      "type": "SLA_BREACH",
+      "impact": 120000,
+      "resolved": true,
+      "duration_minutes": 45
+    },
+    {
+      "id": "INC-003",
+      "timestamp": "2024-04-01 09:30:00",
+      "node": "SGW-02",
+      "priority": "P2",
+      "type": "HIGH_LATENCY",
+      "impact": 54000,
+      "resolved": false,
+      "duration_minutes": 12
+    }
+  ]
+}
